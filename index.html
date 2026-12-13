@@ -16,31 +16,36 @@
                 <li><a href="#contact">Contact</a></li>                               
             </ul>
         </nav>
-        <!-- Dark mode toggle button -->
         <button id="theme-toggle" aria-label="Toggle dark mode">🌙</button>
     </header>
-    <main>
-        <img src="TRUERESTLOGO.png" alt="The Truest Logo" width="200" height="200"> 
 
-        <section>
-            <h1>Andrew is a designer and a student based in Michigan</h1>
-        </section>
+    <img src="TRUERESTLOGO.png" alt="The Truest Logo" width="200" height="200" class="hero-logo">
+
+    <section class="hero-section">
+        <h1>Andrew is a designer and a student based in Michigan</h1>
+    </section>
+
+    <main>
         <section id="about">
             <h2>--About--</h2>
-            <p>I'm a 3rd year student at Michigan State University studying Information Science with a focus in Media and Information in the <a href="https://comartsci.msu.edu/">College of Communication Arts and Sciences</a>. I am studying with the goal of going to into UI/UX design alongside project management. I am also a member of both the Spartan Marching Band and Spartan Brass as a baritone.</p>
+            <p>I'm a 3rd year student at Michigan State University studying Information Science with a focus in Media and Information in the <a href="https://comartsci.msu.edu/">College of Communication Arts and Sciences</a>. I am studying with the goal of going to into cybersecurity and project management. I am also a member of both the Spartan Marching Band and Spartan Brass as a baritone.</p>
         </section>
         <section id="project">
             <h2>Projects</h2>
             <article>
                 <h3>Death of the Western</h3>
                 <p>Final Game Dev project for MI 231</p>
+                <p>A literal "western rpg" set in a fantasized version of the wild west that combined aspects of the western film genre with rpg tropes and elements. The player would fill the role of a gunslinger alongside a bartender to traverse a canyon.</p>
             </article>
             <article>
                 <h3>Shield and Symphony</h3>
                 <p>Game Dev Project for MI 231</p>
+                <p>A rhythm game inspired by the green soul mode from Undertale that required the player to hit nots coming down 4 different lanes in a cross pattern</p>
             </article>
             <article>
-                <h3></h3>
+                <h3>Designing Technology Solutions for Schools in Africa</h3>
+                <p>Study Abroad Program</p>
+                <p>A study abroad program in Tanzania done in the summer of 2026. Worked with a team to set up ethernet, projectors, and other information systems in several primary and secondary schools in Tanzania. Personally led cybersecurity training for secondary school staff.</p>
             </article>
         </section>
         <section id="contact">
@@ -55,7 +60,6 @@
         const toggleButton = document.getElementById('theme-toggle');
         const html = document.documentElement;
 
-        // Check for saved preference
         const savedTheme = localStorage.getItem('theme');
         if (savedTheme) {
             html.setAttribute('data-theme', savedTheme);
@@ -73,6 +77,20 @@
         function updateIcon(theme) {
             toggleButton.textContent = theme === 'dark' ? '☀️' : '🌙';
         }
+
+        // ScrollReveal animations
+        const sr = ScrollReveal({
+            origin: 'bottom',
+            distance: '60px',
+            duration: 1000,
+            delay: 100,
+            reset: false,
+            easing: 'cubic-bezier(0.5, 0, 0, 1)'
+        });
+
+        sr.reveal('#about');
+        sr.reveal('#project');
+        sr.reveal('#contact');
     </script>
 </body>
 </html>
