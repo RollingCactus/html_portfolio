@@ -29,6 +29,7 @@ a {
     min-width: 44px;
     display: inline-flex;
     align-items: center;
+    padding: 8px 12px;
     color: var(--primary-text);
     text-decoration: none;
 }
@@ -49,16 +50,20 @@ nav#menu {
     border-style: dashed;
     border-width: thick;
     padding: 0;
+    width: 100%;
 }
 
 .wayfinder ul {
     list-style: none;
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); 
     gap: 15px;
     padding: 10px 20px;
     margin: 0;
     justify-content: center;
     align-items: center;
+    max-width: 500px;
+    margin: 0 auto;
 }
 
 .wayfinder a {
@@ -69,6 +74,8 @@ nav#menu {
     text-decoration: none;
     color: var(--primary-text);
     min-height: unset;
+    width: 100%;
+    height: 44px;
 }
 
 .hero-logo {
@@ -111,6 +118,7 @@ main {
     place-items: center;
     text-align: center;
     padding: 30px;
+    width: 100%;
     max-width: 900px;
     border-style: dashed;
     border-width: thick;
@@ -165,7 +173,6 @@ main {
     padding: 8px 12px;
     text-decoration: none;
     color: var(--primary-text);
-    width: 100%;
 }
 
 .logo-light { display: block; }
@@ -174,7 +181,7 @@ main {
 [data-theme="dark"] .logo-light { display: none; }
 [data-theme="dark"] .logo-dark { display: block; }
 
-
+/* Responsive Breakpoints */
 @media only screen and (max-width: 900px) {
     main {
         grid-template-columns: 1fr; 
@@ -183,12 +190,15 @@ main {
     #project article {
         padding: 15px; 
     }
+
+    .wayfinder ul {
+        grid-template-columns: repeat(2, 1fr); 
+    }
 }
 
 @media only screen and (max-width: 600px) {
     .wayfinder ul {
-        flex-direction: column; 
-        gap: 10px; 
+        grid-template-columns: 1fr; 
     }
 
     header {
@@ -197,6 +207,6 @@ main {
     }
 
     #theme-toggle {
-        order: -1; 
+        order: -1;
     }
 }
